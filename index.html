@@ -2,11 +2,11 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>氣球心算注意力挑戰 V13</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>氣球心算注意力挑戰 </title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&display=swap');
         
         body {
             font-family: 'Noto Sans TC', sans-serif;
@@ -15,13 +15,14 @@
             height: 100vh;
             margin: 0;
             user-select: none;
-            touch-action: manipulation; /* 優化觸控 */
+            touch-action: none;
         }
 
+        /* 氣球容器 - 大尺寸 */
         .balloon-wrapper {
             position: absolute;
-            bottom: -150px;
-            z-index: 20;
+            bottom: -200px;
+            z-index: 10;
             animation: rise linear forwards;
         }
 
@@ -29,57 +30,56 @@
             animation: wobble 3s ease-in-out infinite;
         }
 
+        /* 氣球樣式 - 長輩友善加強版 */
         .balloon {
-            width: 70px;
-            height: 90px;
+            width: 100px;
+            height: 130px;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-weight: bold;
-            font-size: 1.25rem;
-            box-shadow: inset -8px -8px 15px rgba(0,0,0,0.1), 5px 5px 12px rgba(0,0,0,0.1);
+            font-weight: 800;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.4);
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.15), 5px 10px 20px rgba(0,0,0,0.2);
             cursor: pointer;
             position: relative;
+            border: 2px solid rgba(255,255,255,0.3);
         }
 
         @media (min-width: 768px) {
-            .balloon {
-                width: 85px;
-                height: 110px;
-                font-size: 1.5rem;
-            }
+            .balloon { width: 130px; height: 170px; font-size: 2.8rem; }
         }
 
         .balloon::after {
             content: '';
             position: absolute;
-            bottom: -12px;
+            bottom: -15px;
             left: 50%;
             transform: translateX(-50%);
-            width: 2px;
-            height: 35px;
+            width: 3px;
+            height: 50px;
             background: rgba(0,0,0,0.2);
         }
 
-        .balloon-blue { background-color: #3B82F6; }
-        .balloon-red { background-color: #EF4444; }
-        .balloon-yellow { background-color: #F59E0B; color: #451a03; }
+        .balloon-blue { background-color: #2563EB; }
+        .balloon-red { background-color: #DC2626; }
+        .balloon-yellow { background-color: #F59E0B; color: #451a03; text-shadow: none !important; }
 
         @keyframes rise {
-            from { bottom: -150px; }
-            to { bottom: 115vh; }
+            from { bottom: -200px; }
+            to { bottom: 120vh; }
         }
 
         @keyframes wobble {
             0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(20px); }
+            50% { transform: translateX(30px); }
         }
 
         @keyframes pop {
             0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(2.2); opacity: 0; }
+            100% { transform: scale(2.5); opacity: 0; }
         }
 
         .paused .balloon-wrapper,
@@ -87,196 +87,202 @@
             animation-play-state: paused !important;
         }
         
-        .paused .balloon {
-            pointer-events: none;
-        }
+        .paused .balloon { pointer-events: none; }
 
         .popped {
             animation: pop 0.2s ease-out forwards !important;
             pointer-events: none;
         }
 
-        .cloud {
-            position: absolute;
-            background: white;
-            border-radius: 50px;
-            opacity: 0.6;
-            z-index: 0;
+        /* 控制列與切換按鈕層級 */
+        #ui-container {
+            z-index: 10000;
+        }
+        #toggle-ui-btn {
+            z-index: 10001;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
         .modal-bg {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
         }
 
-        .custom-scroll::-webkit-scrollbar {
-            width: 5px;
+        /* 輸入框統一格式 */
+        .input-standard {
+            width: 100%;
+            border-width: 2px;
+            border-color: #f3f4f6;
+            border-radius: 1rem;
+            padding: 0.75rem;
+            margin-top: 0.25rem;
+            outline: none;
+            transition: all 0.2s;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.125rem;
         }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
+        .input-standard:focus {
+            border-color: #60a5fa;
+            background-color: #f9fafb;
         }
     </style>
 </head>
 <body>
 
-    <!-- 背景裝飾 -->
-    <div class="cloud w-24 h-8 top-10 left-5"></div>
-    <div class="cloud w-32 h-10 top-32 right-10"></div>
-    <div class="cloud w-28 h-9 bottom-40 left-10"></div>
-
-    <div id="app-root" class="relative w-full h-full flex flex-col">
+    <div id="app-root" class="relative w-full h-full">
         
-        <!-- 主選單 -->
-        <div id="menu-screen" class="absolute inset-0 flex items-center justify-center z-50 p-4">
-            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl w-full max-w-md text-center border border-gray-100 flex flex-col max-h-full">
-                <h1 class="text-2xl md:text-3xl font-bold text-blue-600 mb-1">氣球心算注意力挑戰</h1>
-                <p id="lib-count-text" class="text-xs text-gray-400 mb-6">目前題庫：132 個國字</p>
+        <!-- 主選單畫面 -->
+        <div id="menu-screen" class="absolute inset-0 flex items-center justify-center z-[11000] p-4 bg-sky-50/80">
+            <div class="bg-white p-6 md:p-10 rounded-[2.5rem] shadow-2xl w-full max-w-md text-center border-4 border-white flex flex-col max-h-full overflow-y-auto">
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">氣球心算注意力挑戰</h1>
+                <p id="lib-count-text" class="text-sm text-gray-400 mb-6 font-bold">目前題庫：132 個國字</p>
                 
-                <div class="space-y-4 text-left mb-6 overflow-y-auto custom-scroll pr-1">
-                    <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-4 text-left mb-8">
+                    <!-- 第一排：時間與總數 -->
+                    <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold text-gray-400 uppercase">關卡時間 (秒)</label>
-                            <input type="number" id="input-game-time" value="30" min="5" class="w-full border-2 border-gray-50 rounded-xl p-2 mt-1 outline-none focus:border-blue-400 text-sm">
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider pl-1">關卡時間 (秒)</label>
+                            <input type="number" id="input-game-time" value="30" class="input-standard">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-gray-400 uppercase">氣球總數</label>
-                            <input type="number" id="input-total-balloons" value="15" min="1" class="w-full border-2 border-gray-50 rounded-xl p-2 mt-1 outline-none focus:border-blue-400 text-sm">
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider pl-1">氣球總數</label>
+                            <input type="number" id="input-total-balloons" value="15" class="input-standard">
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase">飄浮速度 (秒): <span id="display-speed">8</span>s</label>
-                        <input type="range" id="input-speed-range" min="2" max="15" step="1" value="8" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer mt-1">
+                    <!-- 第二排：速度與範圍 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider pl-1">飄浮速度 (秒)</label>
+                            <input type="number" id="input-speed" value="8" min="1" step="1" class="input-standard">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider pl-1">數字範圍 (1~X)</label>
+                            <input type="number" id="input-max-num" value="10" min="1" class="input-standard">
+                        </div>
                     </div>
 
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase">數字範圍 (1 ~ X)</label>
-                        <input type="number" id="input-max-num" value="10" min="1" class="w-full border-2 border-gray-50 rounded-xl p-2 mt-1 outline-none focus:border-blue-400 text-sm">
-                    </div>
-
-                    <div class="p-3 bg-orange-50 rounded-xl border border-orange-100">
-                        <label class="flex items-center space-x-2 cursor-pointer">
-                            <input type="checkbox" id="input-advanced-mode" class="w-4 h-4 text-orange-500 border-gray-300 rounded focus:ring-orange-400">
-                            <span class="text-xs font-bold text-orange-600">進階模式 (記憶國字氣球)</span>
+                    <!-- 第三排：進階模式 -->
+                    <div class="p-5 bg-orange-50 rounded-3xl border-2 border-orange-100 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="input-advanced-mode" class="w-6 h-6 text-orange-500 rounded-lg">
+                            <span class="text-lg font-bold text-orange-600">進階模式 (記憶國字氣球)</span>
                         </label>
-                        <div id="setting-word-count" class="hidden flex items-center justify-between mt-2 pl-6">
-                            <div class="flex items-center space-x-1">
-                                <span class="text-xs text-gray-500">字數:</span>
-                                <input type="number" id="input-target-word-count" value="3" min="1" max="20" class="w-12 border rounded p-1 text-center outline-none text-xs">
+                        <div id="setting-word-count" class="hidden flex items-center justify-between mt-4 pl-9">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-gray-600">記憶字數:</span>
+                                <input type="number" id="input-target-word-count" value="3" class="w-20 border-2 border-orange-200 rounded-xl p-2 text-center font-bold outline-none focus:border-orange-400">
                             </div>
-                            <button id="btn-open-lib" class="text-[10px] bg-orange-200 text-orange-700 px-2 py-1 rounded hover:bg-orange-300 transition-colors font-bold">查看/編輯題庫</button>
+                            <button id="btn-open-lib" class="bg-orange-200 text-orange-700 px-4 py-2 rounded-xl font-bold text-sm hover:bg-orange-300 transition-colors">編輯題庫</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-auto space-y-4">
-                    <button id="btn-start" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 md:py-4 rounded-2xl shadow-lg transition active:scale-95 text-lg">
-                        開始挑戰
-                    </button>
-                    
-                    <div class="pt-3 border-t border-gray-50">
-                        <a href="https://www.facebook.com/mpotkevin" target="_blank" class="text-xs text-blue-400 hover:text-blue-600 transition-colors font-medium flex items-center justify-center">
-                            設計：職能治療師 - 鄭凱文
-                            <svg class="w-3 h-3 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                    </div>
+                <button id="btn-start" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-5 rounded-[2rem] shadow-xl transition active:scale-95 text-2xl mb-6">
+                    開始挑戰
+                </button>
+                
+                <div class="pt-6 border-t border-gray-100">
+                    <a href="https://www.facebook.com/mpotkevin" target="_blank" class="text-sm text-blue-400 font-bold flex items-center justify-center hover:underline">
+                        設計：職能治療師 - 鄭凱文
+                    </a>
                 </div>
             </div>
         </div>
 
         <!-- 題庫管理 -->
-        <div id="lib-screen" class="hidden absolute inset-0 flex items-center justify-center z-[60] modal-bg p-4">
-            <div class="bg-white p-5 rounded-3xl shadow-2xl w-full max-w-lg text-center border border-gray-100 flex flex-col max-h-[90vh]">
-                <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-lg font-bold text-gray-800">國字題庫管理</h2>
-                    <button id="btn-close-lib" class="text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button>
+        <div id="lib-screen" class="hidden absolute inset-0 flex items-center justify-center z-[12000] modal-bg p-4">
+            <div class="bg-white p-6 rounded-3xl shadow-2xl w-full max-w-lg flex flex-col max-h-[90vh] border-2 border-gray-50">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-gray-800">國字題庫管理</h2>
+                    <button id="btn-close-lib" class="text-gray-400 text-4xl leading-none">&times;</button>
                 </div>
-
-                <div class="flex space-x-2 mb-4">
-                    <input type="text" id="input-new-word" maxlength="1" placeholder="輸入單字" class="flex-grow border-2 border-gray-50 rounded-xl p-2 outline-none focus:border-orange-400 text-center text-lg">
-                    <button id="btn-add-word" class="bg-orange-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-orange-600 text-sm">新增</button>
+                <div class="flex space-x-3 mb-6">
+                    <input type="text" id="input-new-word" maxlength="1" placeholder="輸入字" class="flex-grow border-2 border-gray-100 rounded-2xl p-3 text-center text-xl font-bold">
+                    <button id="btn-add-word" class="bg-orange-500 text-white px-8 py-3 rounded-2xl font-bold">新增</button>
                 </div>
-
-                <div id="word-list" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 overflow-y-auto custom-scroll p-3 bg-gray-50 rounded-2xl flex-grow">
-                    <!-- 動態渲染 -->
-                </div>
-
-                <p class="text-[10px] text-gray-400 mt-3 text-left">提示：點擊右上角紅色按鈕可刪除字元。</p>
+                <div id="word-list" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3 overflow-y-auto p-4 bg-gray-50 rounded-3xl flex-grow shadow-inner"></div>
             </div>
         </div>
 
-        <div id="game-canvas" class="w-full h-full"></div>
+        <!-- 遊戲畫布 -->
+        <div id="game-canvas" class="w-full h-full relative overflow-hidden"></div>
 
         <!-- 遊戲操作 UI -->
-        <div id="game-ui" class="hidden absolute top-4 w-full px-4 flex justify-between items-start z-40 pointer-events-none">
-            <div class="space-y-1 pointer-events-auto">
-                <div id="timer-ui" class="bg-white/90 px-3 py-1.5 rounded-xl font-bold text-blue-600 shadow-sm border border-blue-100 text-xs">時間: --s</div>
-                <div id="progress-ui" class="bg-white/90 px-3 py-1.5 rounded-xl font-bold text-purple-600 shadow-sm border border-purple-100 text-xs">進度: 0 / 0</div>
-            </div>
-            <div class="flex space-x-2 pointer-events-auto">
-                <button id="btn-pause" class="bg-yellow-500 text-white px-4 py-1.5 rounded-xl font-bold shadow-md text-xs">暫停</button>
-                <button id="btn-stop" class="bg-red-500 text-white px-4 py-1.5 rounded-xl font-bold shadow-md text-xs">結束</button>
+        <div id="ui-container" class="hidden absolute top-0 left-0 w-full p-2 md:p-4 flex flex-col items-center pointer-events-none transition-all duration-300">
+            <div id="game-ui-bar" class="w-full max-w-4xl glass-morphism rounded-2xl px-4 py-2 flex items-center justify-between pointer-events-auto shadow-lg">
+                <div class="flex items-center space-x-4">
+                    <div id="timer-ui" class="font-bold text-blue-700 text-sm md:text-lg whitespace-nowrap">時間: --s</div>
+                    <div id="progress-ui" class="font-bold text-purple-700 text-sm md:text-lg whitespace-nowrap">進度: 0/0</div>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <button id="btn-pause" class="bg-yellow-500 text-white px-4 md:px-6 py-1.5 md:py-2 rounded-xl font-bold text-sm md:text-base shadow-md active:scale-95 transition-transform">暫停</button>
+                    <button id="btn-stop" class="bg-red-500 text-white px-4 md:px-6 py-1.5 md:py-2 rounded-xl font-bold text-sm md:text-base shadow-md active:scale-95 transition-transform">結束</button>
+                </div>
             </div>
         </div>
 
-        <div id="countdown-overlay" class="hidden absolute inset-0 flex items-center justify-center z-50 text-8xl md:text-9xl font-bold text-blue-500 drop-shadow-2xl"></div>
+        <!-- 隱藏/顯示 UI 的切換按鈕 -->
+        <button id="toggle-ui-btn" class="hidden absolute top-3 right-3 md:top-5 md:right-5 bg-white/80 hover:bg-white p-2 rounded-full shadow-md text-gray-600 transition-all active:scale-90">
+            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eye-off-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+
+        <div id="countdown-overlay" class="hidden absolute inset-0 flex items-center justify-center text-[12rem] font-bold text-blue-600 drop-shadow-2xl pointer-events-none z-[9000]"></div>
 
         <!-- 結算畫面 -->
-        <div id="result-screen" class="hidden absolute inset-0 flex items-center justify-center z-50 modal-bg p-4">
-            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center border border-gray-100">
-                <h2 class="text-xl font-bold text-gray-800 mb-6">請輸入挑戰答案</h2>
-                <div class="space-y-4 text-left">
+        <div id="result-screen" class="hidden absolute inset-0 flex items-center justify-center z-[13000] modal-bg p-4">
+            <div class="bg-white p-8 rounded-[3rem] shadow-2xl w-full max-w-md text-center border-4 border-blue-50">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">挑戰結束！請填寫</h2>
+                <div class="space-y-6 text-left">
                     <div>
-                        <label class="block text-xs font-bold text-gray-400 uppercase">數字總和</label>
-                        <input type="number" id="ans-sum" class="w-full border-2 border-gray-50 rounded-xl p-3 mt-1 outline-none focus:border-blue-500 text-xl font-bold">
+                        <label class="block text-lg font-bold text-gray-500 mb-2 text-center">數字總和</label>
+                        <input type="number" id="ans-sum" placeholder="請填寫數字" class="w-full border-2 border-blue-100 rounded-2xl p-5 text-3xl font-bold text-center outline-none focus:border-blue-500">
                     </div>
                     <div id="ans-words-container" class="hidden">
-                        <label class="block text-xs font-bold text-gray-400 uppercase">國字順序 (依序)</label>
-                        <input type="text" id="ans-words" placeholder="如：天地人" class="w-full border-2 border-gray-50 rounded-xl p-3 mt-1 outline-none focus:border-orange-500 text-xl font-bold">
+                        <label class="block text-lg font-bold text-gray-500 mb-2 text-center">國字順序</label>
+                        <input type="text" id="ans-words" placeholder="請依序填寫" class="w-full border-2 border-orange-100 rounded-2xl p-5 text-3xl font-bold text-center outline-none focus:border-orange-500">
                     </div>
                 </div>
-                <button id="btn-verify" class="w-full mt-6 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl shadow-lg transition-all active:scale-95">提交答案</button>
+                <button id="btn-verify" class="w-full mt-10 bg-green-500 hover:bg-green-600 text-white font-bold py-5 rounded-[2rem] shadow-xl text-2xl transition active:scale-95">提交答案</button>
             </div>
         </div>
 
-        <!-- 結果統計 -->
-        <div id="feedback-screen" class="hidden absolute inset-0 flex items-center justify-center z-50 modal-bg p-4">
-            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center border border-gray-100">
-                <div id="res-icon" class="text-6xl mb-4">🎉</div>
-                <h2 id="res-title" class="text-xl font-bold text-gray-800 mb-2">結果</h2>
-                <div id="res-body" class="text-left bg-gray-50 p-4 rounded-xl mb-6 space-y-3 border border-gray-100"></div>
-                <button id="btn-restart" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-xl shadow-md">返回主選單</button>
+        <!-- 結果反饋 -->
+        <div id="feedback-screen" class="hidden absolute inset-0 flex items-center justify-center z-[14000] modal-bg p-4">
+            <div class="bg-white p-8 rounded-[3rem] shadow-2xl w-full max-w-md text-center border-4 border-gray-50">
+                <div id="res-icon" class="text-[8rem] mb-6">🎉</div>
+                <h2 id="res-title" class="font-bold text-3xl mb-6">挑戰結果</h2>
+                <div id="res-body" class="text-left bg-gray-50 p-6 rounded-3xl mb-8 space-y-4 border-2 border-gray-100 text-xl"></div>
+                <button id="btn-restart" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-5 rounded-[2rem] shadow-xl text-2xl">返回主選單</button>
             </div>
         </div>
     </div>
 
     <script>
-        // --- 變數與題庫 ---
-        let chineseLibrary = [
-            "天", "地", "人", "水", "火", "木", "金", "山", "海", "雲", "風", "月", "日", "光", "星", "花", "鳥", "石", "川", "龍", "虎", "雨", "電", "心", "夢",
-            "森", "林", "湖", "泉", "冰", "雪", "霧", "露", "霜", "霄", "霆", "震", "虹", "霓", "霞", "魚", "蝦", "蟹", "蛇", "鹿", "象", "馬", "牛", "羊", "雞", 
-            "犬", "豕", "貓", "鼠", "兔", "東", "西", "南", "北", "上", "下", "左", "右", "中", "紅", "橙", "黃", "綠", "藍", "靛", "紫", "黑", "白", "青", 
-            "灰", "褐", "仁", "義", "禮", "智", "信", "忠", "孝", "愛", "和", "平", "誠", "勇", "春", "夏", "秋", "冬", "晨", "昏", "晝", "夜", "銀", "銅", 
-            "鐵", "錫", "珠", "寶", "玉", "翠", "大", "小", "長", "短", "高", "低", "寬", "窄", "文", "武", "詩", "書", "琴", "棋", "畫", "劍", "盾", "神", "仙", 
-            "鬼", "佛", "聖", "賢", "酒", "茶", "飯", "菜"
-        ];
+        let chineseLibrary = ["天", "地", "人", "水", "火", "木", "金", "山", "海", "雲", "風", "月", "日", "光", "星", "花", "鳥", "石", "川", "龍", "虎", "雨", "電", "心", "夢", "森", "林", "湖", "泉", "冰", "雪", "霧", "露", "霜", "霄", "霆", "震", "虹", "霓", "霞", "魚", "蝦", "蟹", "蛇", "鹿", "象", "馬", "牛", "羊", "雞", "犬", "豕", "貓", "鼠", "兔", "東", "西", "南", "北", "上", "下", "左", "右", "中", "紅", "橙", "黃", "綠", "藍", "靛", "紫", "黑", "白", "青", "灰", "褐", "仁", "義", "禮", "智", "信", "忠", "孝", "愛", "和", "平", "誠", "勇", "春", "夏", "秋", "冬", "晨", "昏", "晝", "夜", "銀", "銅", "鐵", "錫", "珠", "寶", "玉", "翠", "大", "小", "長", "短", "高", "低", "寬", "窄", "文", "武", "詩", "書", "琴", "棋", "畫", "劍", "盾", "神", "仙", "鬼", "佛", "聖", "賢", "酒", "茶", "飯", "菜"];
 
         const UI = {
             menu: document.getElementById('menu-screen'),
             libScreen: document.getElementById('lib-screen'),
             canvas: document.getElementById('game-canvas'),
-            uiLayer: document.getElementById('game-ui'),
+            uiContainer: document.getElementById('ui-container'),
+            uiBar: document.getElementById('game-ui-bar'),
+            toggleBtn: document.getElementById('toggle-ui-btn'),
+            eyeIcon: document.getElementById('eye-icon'),
+            eyeOffIcon: document.getElementById('eye-off-icon'),
             countdown: document.getElementById('countdown-overlay'),
             result: document.getElementById('result-screen'),
             feedback: document.getElementById('feedback-screen'),
             ansWordsCont: document.getElementById('ans-words-container'),
             timer: document.getElementById('timer-ui'),
             progress: document.getElementById('progress-ui'),
-            speedLabel: document.getElementById('display-speed'),
             wordList: document.getElementById('word-list'),
             libCountText: document.getElementById('lib-count-text'),
             pauseBtn: document.getElementById('btn-pause'),
@@ -293,7 +299,7 @@
         const INPUTS = {
             gameTime: document.getElementById('input-game-time'),
             totalBalloons: document.getElementById('input-total-balloons'),
-            speed: document.getElementById('input-speed-range'),
+            speed: document.getElementById('input-speed'),
             maxNum: document.getElementById('input-max-num'),
             advanced: document.getElementById('input-advanced-mode'),
             wordCount: document.getElementById('input-target-word-count'),
@@ -302,224 +308,147 @@
         };
 
         let state = {
-            gameActive: false,
-            isPaused: false,
-            timeLeft: 0,
-            actualSum: 0,
-            actualWords: [],
-            spawnedCount: 0,
-            totalToSpawn: 0,
-            targetWords: 0,
-            currentWordsCount: 0,
-            timerIds: [],
-            intervalIds: []
+            gameActive: false, isPaused: false, uiVisible: true,
+            timeLeft: 0, actualSum: 0, actualWords: [], spawnedCount: 0,
+            totalToSpawn: 0, targetWords: 0, currentWordsCount: 0,
+            timerIds: [], intervalIds: []
         };
 
-        // --- 題庫管理 ---
+        UI.toggleBtn.onclick = () => {
+            state.uiVisible = !state.uiVisible;
+            if (state.uiVisible) {
+                UI.uiContainer.style.transform = 'translateY(0)';
+                UI.uiContainer.style.opacity = '1';
+                UI.eyeIcon.classList.remove('hidden');
+                UI.eyeOffIcon.classList.add('hidden');
+            } else {
+                UI.uiContainer.style.transform = 'translateY(-100%)';
+                UI.uiContainer.style.opacity = '0';
+                UI.eyeIcon.classList.add('hidden');
+                UI.eyeOffIcon.classList.remove('hidden');
+            }
+        };
+
         function renderWordList() {
             UI.wordList.innerHTML = '';
             chineseLibrary.forEach((word, index) => {
                 const div = document.createElement('div');
-                div.className = 'relative bg-white border border-gray-100 rounded-lg p-2 text-base font-bold flex items-center justify-center shadow-sm h-10';
+                div.className = 'relative bg-white border-2 border-gray-100 rounded-xl p-2 text-center font-bold h-12 flex items-center justify-center text-xl shadow-sm';
                 div.innerText = word;
                 const delBtn = document.createElement('button');
-                delBtn.className = 'absolute -top-1 -right-1 bg-red-400 text-white rounded-full w-4 h-4 flex items-center justify-center text-[8px]';
+                delBtn.className = 'absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-md';
                 delBtn.innerText = '✕';
-                delBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    chineseLibrary.splice(index, 1);
-                    renderWordList();
-                    updateLibInfo();
-                };
+                delBtn.onclick = (e) => { e.stopPropagation(); chineseLibrary.splice(index, 1); renderWordList(); updateLibInfo(); };
                 div.appendChild(delBtn);
                 UI.wordList.appendChild(div);
             });
         }
-
-        function updateLibInfo() {
-            UI.libCountText.innerText = `目前題庫：${chineseLibrary.length} 個國字`;
-        }
-
+        function updateLibInfo() { UI.libCountText.innerText = `目前題庫：${chineseLibrary.length} 個國字`; }
         UI.openLibBtn.onclick = () => { renderWordList(); UI.libScreen.classList.remove('hidden'); };
         UI.closeLibBtn.onclick = () => UI.libScreen.classList.add('hidden');
         UI.addWordBtn.onclick = () => {
             const word = UI.newWordInput.value.trim();
             if (word && word.length === 1 && !chineseLibrary.includes(word)) {
-                chineseLibrary.unshift(word);
-                UI.newWordInput.value = '';
-                renderWordList();
-                updateLibInfo();
+                chineseLibrary.unshift(word); UI.newWordInput.value = ''; renderWordList(); updateLibInfo();
             }
         };
 
-        // --- 核心邏輯 ---
-        INPUTS.speed.oninput = (e) => UI.speedLabel.innerText = e.target.value;
         INPUTS.advanced.onchange = (e) => document.getElementById('setting-word-count').classList.toggle('hidden', !e.target.checked);
 
-        function clearAllLogic() {
+        function clearAll() {
             state.timerIds.forEach(id => clearTimeout(id));
             state.intervalIds.forEach(id => clearInterval(id));
-            state.timerIds = [];
-            state.intervalIds = [];
+            state.timerIds = []; state.intervalIds = [];
         }
+        function trackT(fn, d) { state.timerIds.push(setTimeout(fn, d)); }
+        function trackI(fn, d) { state.intervalIds.push(setInterval(fn, d)); }
 
-        function trackTimeout(fn, delay) {
-            const id = setTimeout(fn, delay);
-            state.timerIds.push(id);
-            return id;
-        }
+        UI.startBtn.onclick = () => { UI.menu.classList.add('hidden'); countdown(); };
 
-        function trackInterval(fn, delay) {
-            const id = setInterval(fn, delay);
-            state.intervalIds.push(id);
-            return id;
-        }
-
-        UI.startBtn.onclick = () => { UI.menu.classList.add('hidden'); startCountdown(); };
-
-        function startCountdown() {
+        function countdown() {
             UI.countdown.classList.remove('hidden');
-            let count = 3;
-            UI.countdown.innerText = count;
-            const itv = trackInterval(() => {
-                count--;
-                if (count > 0) UI.countdown.innerText = count;
-                else {
-                    clearInterval(itv);
-                    UI.countdown.classList.add('hidden');
-                    if (!state.gameActive) startGame();
-                }
+            let c = 3; UI.countdown.innerText = c;
+            const itv = setInterval(() => {
+                c--;
+                if (c > 0) UI.countdown.innerText = c;
+                else { clearInterval(itv); UI.countdown.classList.add('hidden'); if (!state.gameActive) start(); }
             }, 1000);
         }
 
-        function startGame() {
-            state.gameActive = true;
-            state.isPaused = false;
-            state.actualSum = 0;
-            state.actualWords = [];
-            state.spawnedCount = 0;
-            state.currentWordsCount = 0;
+        function start() {
+            state.gameActive = true; state.isPaused = false;
+            state.actualSum = 0; state.actualWords = []; state.spawnedCount = 0; state.currentWordsCount = 0;
             state.totalToSpawn = parseInt(INPUTS.totalBalloons.value) || 15;
             state.timeLeft = parseInt(INPUTS.gameTime.value) || 30;
             state.targetWords = INPUTS.advanced.checked ? (parseInt(INPUTS.wordCount.value) || 3) : 0;
             
-            UI.canvas.innerHTML = '';
-            UI.canvas.classList.remove('paused');
-            UI.uiLayer.classList.remove('hidden');
+            UI.canvas.innerHTML = ''; 
+            UI.uiContainer.classList.remove('hidden'); 
+            UI.toggleBtn.classList.remove('hidden');
             updateUI();
 
-            trackInterval(() => {
-                if (!state.isPaused && state.gameActive) {
-                    state.timeLeft--;
-                    updateUI();
-                    if (state.timeLeft <= 0) finishGameLogic();
-                }
-            }, 1000);
-
-            const totalDurationMs = state.timeLeft * 0.9 * 1000;
-            const spawnInterval = totalDurationMs / state.totalToSpawn;
-            runSpawnCycle(spawnInterval);
+            trackI(() => { if (!state.isPaused && state.gameActive) { state.timeLeft--; updateUI(); if (state.timeLeft <= 0) stopSpawning(); } }, 1000);
+            const interval = (state.timeLeft * 0.9 * 1000) / state.totalToSpawn;
+            loop(interval);
         }
 
-        function runSpawnCycle(interval) {
-            if (!state.gameActive) return;
-            trackTimeout(() => {
-                if (!state.isPaused && state.gameActive && state.spawnedCount < state.totalToSpawn) {
-                    createBalloon();
-                }
-                if (state.gameActive && state.spawnedCount < state.totalToSpawn) {
-                    runSpawnCycle(interval);
-                }
-            }, interval);
+        function loop(iv) {
+            if (!state.gameActive || state.spawnedCount >= state.totalToSpawn) return;
+            trackT(() => {
+                if (!state.isPaused && state.gameActive && state.spawnedCount < state.totalToSpawn) spawn();
+                if (state.gameActive && state.spawnedCount < state.totalToSpawn) loop(iv);
+            }, iv);
         }
 
-        function createBalloon() {
-            if (!state.gameActive) return;
-            state.spawnedCount++;
-            updateUI();
+        function stopSpawning() { state.spawnedCount = state.totalToSpawn; }
 
-            const wrapper = document.createElement('div');
-            wrapper.className = 'balloon-wrapper';
-            const wobble = document.createElement('div');
-            wobble.className = 'wobble-layer';
-            const balloon = document.createElement('div');
-            
-            let type = Math.random() > 0.5 ? 'blue' : 'red';
+        function spawn() {
+            state.spawnedCount++; updateUI();
+            const wrap = document.createElement('div'); wrap.className = 'balloon-wrapper';
+            const wobble = document.createElement('div'); wobble.className = 'wobble-layer';
+            const b = document.createElement('div');
+            let t = Math.random() > 0.5 ? 'blue' : 'red';
             const maxVal = parseInt(INPUTS.maxNum.value) || 10;
-            const val = Math.floor(Math.random() * maxVal) + 1;
+            const v = Math.floor(Math.random() * maxVal) + 1;
 
             if (INPUTS.advanced.checked && state.currentWordsCount < state.targetWords) {
-                const remaining = state.totalToSpawn - state.spawnedCount + 1;
-                const needed = state.targetWords - state.currentWordsCount;
-                if (Math.random() < (needed / remaining)) type = 'yellow';
+                if (Math.random() < (state.targetWords - state.currentWordsCount) / (state.totalToSpawn - state.spawnedCount + 1)) t = 'yellow';
             }
-
-            balloon.className = `balloon balloon-${type}`;
-            if (type === 'blue') { balloon.innerText = `+${val}`; state.actualSum += val; }
-            else if (type === 'red') { balloon.innerText = `-${val}`; state.actualSum -= val; }
-            else {
-                const word = chineseLibrary.length > 0 ? chineseLibrary[Math.floor(Math.random() * chineseLibrary.length)] : "?";
-                balloon.innerText = word;
-                state.actualWords.push(word);
-                state.currentWordsCount++;
+            b.className = `balloon balloon-${t}`;
+            if (t === 'blue') { b.innerText = `+${v}`; state.actualSum += v; }
+            else if (t === 'red') { b.innerText = `-${v}`; state.actualSum -= v; }
+            else { 
+                const w = chineseLibrary.length > 0 ? chineseLibrary[Math.floor(Math.random() * chineseLibrary.length)] : "A";
+                b.innerText = w; state.actualWords.push(w); state.currentWordsCount++; 
             }
-
-            balloon.onclick = () => {
-                if (state.isPaused || !state.gameActive) return;
-                balloon.classList.add('popped');
-                trackTimeout(() => { if (wrapper.parentNode) UI.canvas.removeChild(wrapper); checkAutoFinish(); }, 200);
-            };
-
-            const left = Math.random() * (window.innerWidth - 90) + 10;
-            const speed = parseInt(INPUTS.speed.value);
-            wrapper.style.left = `${left}px`;
-            wrapper.style.animationDuration = `${speed}s`;
-            wobble.style.animationDuration = `${Math.random() * 2 + 2}s`;
-            wobble.appendChild(balloon);
-            wrapper.appendChild(wobble);
-            UI.canvas.appendChild(wrapper);
-
-            wrapper.onanimationend = () => { if (wrapper.parentNode) UI.canvas.removeChild(wrapper); checkAutoFinish(); };
+            b.onclick = () => { if (!state.isPaused && state.gameActive) { b.classList.add('popped'); setTimeout(() => { if (wrap.parentNode) UI.canvas.removeChild(wrap); checkEnd(); }, 200); } };
+            wrap.style.left = (Math.random() * (window.innerWidth - 130) + 20) + 'px';
+            wrap.style.animationDuration = (parseInt(INPUTS.speed.value) || 8) + 's';
+            wobble.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            wobble.appendChild(b); wrap.appendChild(wobble); UI.canvas.appendChild(wrap);
+            wrap.onanimationend = () => { if (wrap.parentNode) UI.canvas.removeChild(wrap); checkEnd(); };
         }
 
-        function checkAutoFinish() {
-            if (state.gameActive && state.spawnedCount >= state.totalToSpawn && UI.canvas.children.length === 0) {
-                finishGameLogic();
-            }
+        function checkEnd() { if (state.spawnedCount >= state.totalToSpawn && UI.canvas.childElementCount === 0) finish(); }
+        function updateUI() { UI.timer.innerText = `時間: ${state.timeLeft}s`; UI.progress.innerText = `進度: ${state.spawnedCount}/${state.totalToSpawn}`; }
+        
+        UI.stopBtn.onclick = () => reset();
+        function reset() { 
+            state.gameActive = false; clearAll(); UI.canvas.innerHTML = ''; 
+            UI.uiContainer.classList.add('hidden'); 
+            UI.toggleBtn.classList.add('hidden');
+            UI.result.classList.add('hidden'); UI.feedback.classList.add('hidden'); 
+            UI.menu.classList.remove('hidden'); UI.pauseBtn.innerText = "暫停"; 
         }
-
-        function updateUI() {
-            UI.timer.innerText = `時間: ${state.timeLeft}s`;
-            UI.progress.innerText = `進度: ${state.spawnedCount} / ${state.totalToSpawn}`;
-        }
-
-        UI.stopBtn.onclick = () => forceStopAndReset();
-
-        function forceStopAndReset() {
-            state.gameActive = false;
-            state.isPaused = false;
-            clearAllLogic();
-            UI.canvas.innerHTML = '';
-            UI.canvas.classList.remove('paused');
-            UI.countdown.classList.add('hidden');
-            UI.uiLayer.classList.add('hidden');
-            UI.result.classList.add('hidden');
-            UI.feedback.classList.add('hidden');
-            UI.menu.classList.remove('hidden');
-            UI.pauseBtn.innerText = "暫停";
-            UI.pauseBtn.className = "bg-yellow-500 text-white px-4 py-1.5 rounded-xl font-bold shadow-md text-xs";
-        }
-
-        function finishGameLogic() {
-            if (!state.gameActive) return;
-            state.gameActive = false;
-            clearAllLogic();
-            UI.uiLayer.classList.add('hidden');
-            UI.canvas.innerHTML = '';
-            INPUTS.ansSum.value = '';
-            INPUTS.ansWords.value = '';
-            UI.result.classList.remove('hidden');
-            UI.ansWordsCont.classList.toggle('hidden', !INPUTS.advanced.checked);
+        
+        function finish() { 
+            state.gameActive = false; clearAll(); 
+            UI.uiContainer.classList.add('hidden'); 
+            UI.toggleBtn.classList.add('hidden');
+            UI.canvas.innerHTML = ''; 
+            INPUTS.ansSum.value = ''; INPUTS.ansWords.value = ''; 
+            UI.result.classList.remove('hidden'); 
+            UI.ansWordsCont.classList.toggle('hidden', !INPUTS.advanced.checked); 
         }
 
         UI.pauseBtn.onclick = function() {
@@ -527,48 +456,18 @@
             state.isPaused = !state.isPaused;
             UI.canvas.classList.toggle('paused', state.isPaused);
             this.innerText = state.isPaused ? "繼續" : "暫停";
-            this.classList.toggle('bg-green-500', state.isPaused);
-            this.classList.toggle('bg-yellow-500', !state.isPaused);
         };
 
         UI.verifyBtn.onclick = () => {
-            const userSumInput = INPUTS.ansSum.value;
-            const userSum = parseInt(userSumInput);
-            const userWords = INPUTS.ansWords.value.trim();
-            const sumOk = userSum === state.actualSum;
-            const actualWordStr = state.actualWords.join('');
-            const wordsOk = !INPUTS.advanced.checked || (userWords === actualWordStr);
-
-            UI.result.classList.add('hidden');
-            UI.feedback.classList.remove('hidden');
-
-            const body = document.getElementById('res-body');
-            document.getElementById('res-icon').innerText = (sumOk && wordsOk) ? "🏆" : (sumOk || wordsOk ? "🥈" : "😅");
-            document.getElementById('res-title').innerText = (sumOk && wordsOk) ? "完美的表現！" : (sumOk || wordsOk ? "很接近了！" : "再接再厲！");
-
-            body.innerHTML = `
-                <div class="flex justify-between items-center text-sm">
-                    <span class="text-gray-500">正確數字總和：</span>
-                    <span class="font-bold text-base ${sumOk ? 'text-green-600' : 'text-red-600'}">${state.actualSum}</span>
-                </div>
-                <div class="flex justify-between items-center text-[10px] text-gray-400">
-                    <span>你的答案：</span><span>${userSumInput === "" ? '未填' : userSum}</span>
-                </div>
-                ${INPUTS.advanced.checked ? `
-                    <hr class="border-gray-200">
-                    <div class="mt-2">
-                        <div class="text-[10px] text-gray-600 mb-1">正確國字順序：</div>
-                        <div class="font-bold text-base ${wordsOk ? 'text-green-600' : 'text-red-600'} tracking-[0.1em]">${actualWordStr || '(無)'}</div>
-                    </div>
-                    <div class="mt-1 text-[10px] text-gray-400">
-                        <span>你的記憶：</span><span>${userWords || '(無)'}</span>
-                    </div>
-                ` : ''}
-            `;
+            const uSInput = INPUTS.ansSum.value;
+            const uS = parseInt(uSInput); const uW = INPUTS.ansWords.value.trim();
+            const sO = uS === state.actualSum; const wO = !INPUTS.advanced.checked || (uW === state.actualWords.join(''));
+            UI.result.classList.add('hidden'); UI.feedback.classList.remove('hidden');
+            document.getElementById('res-icon').innerText = (sO && wO) ? "🏆" : (sO || wO ? "🥈" : "😅");
+            document.getElementById('res-title').innerText = (sO && wO) ? "完美的表現！" : (sO || wO ? "很接近了！" : "再接再厲！");
+            document.getElementById('res-body').innerHTML = `<div class="flex justify-between items-center"><span class="text-gray-500">正確總和:</span><span class="font-bold text-2xl ${sO?'text-green-600':'text-red-600'}">${state.actualSum}</span></div>${INPUTS.advanced.checked?`<hr class="my-4"><div class="text-lg">正確國字: <span class="font-bold text-blue-600 tracking-widest ml-2">${state.actualWords.join('')}</span></div>`:''}`;
         };
-
         UI.restartBtn.onclick = () => { UI.feedback.classList.add('hidden'); UI.menu.classList.remove('hidden'); };
-
     </script>
 </body>
 </html>
